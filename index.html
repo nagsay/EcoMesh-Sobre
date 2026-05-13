@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMesh | Vigilância Acústica Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --bg-card: rgba(15, 23, 42, 0.6);
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --accent: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Banner de Aviso (Protótipo) --- */
+        .prototype-banner {
+            background: rgba(245, 158, 11, 0.1);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--warning);
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 1000;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo-wrap { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-img { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+        .logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; letter-spacing: -1px; }
+        .logo-text span { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        .hero { padding: 120px 0 80px; text-align: center; position: relative; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--primary-glow);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        .hero h1 { 
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            line-height: 1; 
+            margin-bottom: 30px; 
+            font-weight: 700; 
+            letter-spacing: -3px;
+            background: linear-gradient(180deg, #fff 0%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 50px; line-height: 1.8; }
+
+        .btn-main {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--bg-deep);
+            padding: 18px 36px;
+            border-radius: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 30px -10px var(--primary);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-main:hover { transform: translateY(-5px); filter: brightness(1.1); box-shadow: 0 15px 40px -10px var(--primary); }
+
+        /* --- Glass Cards --- */
+        section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 3rem; letter-spacing: -1.5px; margin-bottom: 20px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .grid-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 50px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(15, 23, 42, 0.8); }
+        .glass-card h3 { font-size: 1.8rem; margin-bottom: 20px; font-weight: 700; color: #fff; }
+        .glass-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+        .card-number { position: absolute; top: -10px; right: 20px; font-size: 6rem; font-weight: 900; color: rgba(255,255,255,0.03); z-index: -1; }
+
+        /* --- Team Section --- */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .member-card { 
+            padding: 20px; 
+            background: rgba(255,255,255,0.02); 
+            border: 1px solid var(--border);
+            border-radius: 16px; 
+            font-size: 0.9rem; 
+            text-align: center; 
+            transition: 0.3s;
+        }
+        .member-card:hover { background: rgba(16, 185, 129, 0.05); border-color: var(--primary-glow); color: var(--primary); }
+
+        /* --- Footer --- */
+        footer { padding: 100px 0 50px; border-top: 1px solid var(--border); background: rgba(2, 6, 23, 0.5); }
+        .footer-disclaimer {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px dashed rgba(245, 158, 11, 0.2);
+            border-radius: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding-top: 80px; }
+            .hero h1 { font-size: 3rem; }
+            .section-header h2 { font-size: 2.2rem; }
+            .grid-main { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="prototype-banner">
+        ⚠️ AVISO: PROJETO EM FASE DE PROTÓTIPO ACADÊMICO. TESTES REAIS EM CAMPO NÃO FORAM REALIZADOS.
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo-wrap">
+                    <img src="logotipo - ecomesh.png" alt="EcoMesh" class="logo-img">
+                    <div class="logo-text">ECO<span>MESH</span></div>
+                </a>
+                <div style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); letter-spacing: 2px;">INOV@TECH 2026</div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-badge">Bioacústica + TinyML + Redes Mesh</div>
+                <h1>Escutando a floresta para proteger a vida.</h1>
+                <p>O EcoMesh é uma solução autônoma de vigilância acústica desenhada para identificar ameaças ambientais (motosserras e tiros) em tempo real, mesmo em áreas sem conectividade convencional.</p>
+                <a href="#projeto" class="btn-main">EXPLORAR TECNOLOGIA</a>
+            </div>
+        </section>
+
+        <section id="projeto">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Arquitetura do Sistema</h2>
+                    <p>Uma abordagem distribuída em três camadas para máxima eficiência.</p>
+                </div>
+                <div class="grid-main">
+                    <div class="glass-card">
+                        <div class="card-number">01</div>
+                        <h3>Inteligência de Borda</h3>
+                        <p>Cada nó da rede utiliza <strong>TinyML</strong> para processar áudio localmente. Isso permite a detecção instantânea de crimes ambientais sem a necessidade de transmitir dados pesados de áudio, economizando bateria e largura de banda.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-number">02</div>
+                        <h3>Comunicação Mesh</h3>
+                        <p>A tecnologia Mesh permite que os alertas viajem entre os sensores através de múltiplos saltos. Isso garante que a mensagem chegue à base mesmo que o sinal de satélite ou celular seja inexistente no local da infração.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-number">03</div>
+                        <h3>Dashboard Tático</h3>
+                        <p>Uma interface centralizada que exibe a topologia da rede e alertas georreferenciados, permitindo que as autoridades tomem decisões rápidas baseadas em dados precisos e verificados pela IA.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="equipe">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Desenvolvimento Acadêmico</h2>
+                    <p>Equipe de Engenharia de Software focada em inovação socioambiental.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="member-card">Jhennifer Ferreira</div> <div class="member-card">Evelly Maklouf</div>
+                    <div class="member-card">Caio Lucas</div> <div class="member-card">Wanessa Amorim</div>
+                    <div class="member-card">Juliana Santos</div> <div class="member-card">Lucas Willian</div>
+                    <div class="member-card">Pedro Henrique</div> <div class="member-card">Antonio Daniel</div>
+                    <div class="member-card">Poliana Ferreira</div> <div class="member-card">Giovana Gomes</div>
+                    <div class="member-card">Carla Fernandes</div> <div class="member-card">Ana Bampi</div>
+                    <div class="member-card">Kamilly Naara</div> <div class="member-card">Cauan Monteiro</div>
+                    <div class="member-card">Diogo Yuji</div> <div class="member-card">Osiel Oliveira</div>
+                    <div class="member-card">Railson Cainã</div> <div class="member-card">Sarah Brasil</div>
+                    <div class="member-card">Luana Magalhães</div> <div class="member-card">David Figueiredo</div>
+                    <div class="member-card">Fernando Silva</div> <div class="member-card">Guilherme Matheus</div>
+                </div>
+                <div style="margin-top: 50px; text-align: center;">
+                    <p style="font-weight: 800; color: var(--primary);">Orientação Científica</p>
+                    <p style="font-size: 1.2rem; margin-top: 10px;">Dra. Jaqueline Pinheiro</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <div class="logo-text" style="font-size: 2rem; margin-bottom: 10px;">ECO<span>MESH</span></div>
+                <p style="color: var(--text-muted);">Simulação e Validação de Sistemas Distribuídos Aplicados à Conservação.</p>
+            </div>
+
+            <div class="footer-disclaimer">
+                <strong>NOTA DE TRANSPARÊNCIA:</strong> Este site representa um projeto de pesquisa universitária. Todas as métricas de acurácia (92%+) e tempos de resposta são baseados em <strong>simulações de ambiente controlado</strong>. Não foram realizados testes práticos em ecossistemas de floresta densa ou condições meteorológicas reais até a presente data.
+            </div>
+
+            <div style="margin-top: 50px; text-align: center; border-top: 1px solid var(--border); padding-top: 30px; font-size: 0.8rem; color: var(--text-muted);">
+                &copy; 2026  EcoMesh. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
